@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driving Scenario Review</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="grounding-data.js"></script>
+<script defer src="app.js"></script>
+<script defer src="grounding.js"></script>
+</head>
+<body>
+<main>
+  <header class="page-header">
+    <div><h1>Driving Scenario Review</h1><p>Compare retrieval results and inspect VideoJev’s scores for each event in a query.</p></div>
+    <div class="import"><label class="button">Load system results<input id="file" type="file" accept=".csv,text/csv"></label></div>
+  </header>
+  <section class="controls" aria-label="Review controls">
+    <label class="query-label">Query <select id="query"></select></label>
+    <label>Show <select id="limit"><option value="15">15 clips</option><option value="10">10 clips</option><option value="100">All returned clips</option></select></label>
+    <label id="setting-label" hidden>System setting <select id="setting"></select></label>
+    <p id="query-text"></p>
+  </section>
+  <details class="query-directory" id="query-directory">
+    <summary id="query-directory-title">Browse all queries</summary>
+    <ul id="query-list"></ul>
+  </details>
+  <p id="status" role="status"></p>
+  <nav class="examples" aria-label="Report examples">
+    <a href="?q=q06&amp;clip=clip_20#grounding">Q06 · clip_20</a>
+    <a href="?q=q06&amp;clip=clip_60#grounding">Q06 · clip_60</a>
+    <a href="?q=q11&amp;clip=clip_63#grounding">Q11 · clip_63</a>
+    <a href="?q=q11&amp;clip=clip_20#grounding">Q11 · clip_20</a>
+  </nav>
+  <details id="grounding" class="grounding">
+    <summary>Temporal grounding</summary>
+    <div class="grounding-body">
+      <div class="grounding-controls">
+        <label for="ground-clip">Inspect clip <select id="ground-clip"></select></label>
+        <span id="ground-label" class="badge"></span>
+        <a id="ground-link" href="#grounding">Link to this example</a>
+      </div>
+      <p class="legend">The curves show VideoJev scores. Dots mark each event’s highest sampled score, and bars show the ordered 2-second windows selected by dynamic programming. These model outputs also appear for clips returned by the baselines. They are separate from the human clip-level labels.</p>
+      <div class="grounding-layout">
+        <video id="ground-video" controls playsinline preload="metadata" aria-label="Clip for grounding inspection"></video>
+        <div class="grounding-chart">
+          <div id="ground-plot"></div>
+          <p class="legend">Click the plot or use a timestamp below to seek in the clip.</p>
+          <ol id="ground-phases"></ol>
+        </div>
+      </div>
+    </div>
+  </details>
+  <p class="legend">Badges show revised dataset annotations. RefProg positions follow its export order.</p>
+  <section class="comparison" aria-label="Returned clips">
+    <div class="column-heads" id="heads"></div>
+    <div id="results"></div>
+  </section>
+  <footer class="credits">
+    <p>Video previews contain excerpts from <a href="https://www.argoverse.org/av2.html">Argoverse 2</a>, © 2021 Argo AI, LLC. The excerpts were trimmed and re-encoded and are shared under <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://www.argoverse.org/about.html">Argoverse terms</a>.</p>
+  </footer>
+</main>
+</body>
+</html>
